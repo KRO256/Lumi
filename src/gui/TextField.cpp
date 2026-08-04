@@ -1,15 +1,17 @@
 #include "TextField.h"
+#include "Theme.h"
 
 TextField::TextField(int x, int y, int w, int h, const std::string& init, TTF_Font* f,
                      SDL_Color b, SDL_Color c)
     : Widget(x,y,w,h), text(init), font(f), bg(b), fg(c) {}
 
 void TextField::draw(SDL_Renderer* renderer) {
-    SDL_SetRenderDrawColor(renderer, bg.r, bg.g, bg.b, bg.a);
-    SDL_RenderFillRect(renderer, &bounds);
-    SDL_SetRenderDrawColor(renderer, focused ? 255 : 120, focused ? 255 : 120,
-                           focused ? 255 : 120, 255);
-    SDL_RenderDrawRect(renderer, &bounds);
+    // LCD風の凹んだフィールド
+    theme::fillRoundRect(renderer, bounds, 3, {20, 20, 22, 255});
+    theme::hline(renderer, bounds.x + 1, bounds.x + bounds.w - 2, bounds.y, {96, 96, 102, 255});
+    theme::vline(renderer, bounds.x, bounds.y, bounds.y + bounds.h - 1, {96, 96, 102, 255});
+    theme::hline(renderer, bounds.x + 1, bounds.x + bounds.w - 2, bounds.y + bounds.h - 1, {50, 50, 54, 255});
+    theme::vline(renderer, bounds.x + bounds.w - 1, bounds.y, bounds.y + bounds.h - 1, {50, 50, 54, 255});
     if(!font) return;
     std::string shown = focused ? text + "_" : text;
     SDL_Surface* surf = TTF_RenderUTF8_Blended(font, shown.c_str(), fg);

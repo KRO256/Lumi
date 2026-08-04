@@ -7,9 +7,13 @@ public:
     SDL_Rect bounds;
     std::function<void()> onClick;// 簡易コールバック
     bool focused;
+    bool visible;
 
-    Widget(int x, int y, int w, int h) : bounds{x,y,w,h}, focused(false) {}
+    Widget(int x, int y, int w, int h) : bounds{x,y,w,h}, focused(false), visible(true) {}
     virtual ~Widget() = default;
+
+    void show(bool v) { visible = v; }
+    bool isVisible() const { return visible; }
 
     virtual void draw(SDL_Renderer* renderer) = 0;
     virtual bool handleEvent(const SDL_Event&) { return false; }
