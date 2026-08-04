@@ -18,8 +18,9 @@ class Window {
     WaveView* waveView;
     bool running;
 public:
-    std::function<void()> onFrame;            // 毎フレーム描画直前に呼ばれる
-    std::function<void(SDL_Keycode)> onKey;   // 未処理キーイベント
+    std::function<void()> onFrame;
+    std::function<void(SDL_Keycode)> onKey;
+    std::function<void(const char*)> onDropFile;
 
     Window(const char* title, int w, int h);
     ~Window();

@@ -52,6 +52,13 @@ void Window::run() {
                 running = false;
                 continue;
             }
+            if(e.type == SDL_DROPFILE) {
+                if(onDropFile && e.drop.file) {
+                    onDropFile(e.drop.file);
+                    SDL_free(e.drop.file);
+                }
+                continue;
+            }
             if(e.type == SDL_TEXTINPUT ||
                (e.type == SDL_KEYDOWN && e.key.keysym.sym == SDLK_BACKSPACE)) {
                 if(focusedWidget) focusedWidget->handleEvent(e);

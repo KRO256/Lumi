@@ -4,13 +4,15 @@
 Track::Track() : Track("Track") {}
 
 Track::Track(const std::string& n)
-    : name(n), volume(1.0f), pan(0.0f), playhead(0), playing(false), plugin(nullptr) {}
+    : name(n), volume(1.0f), pan(0.0f), muted(false), soloed(false),
+      playhead(0), playing(false), plugin(nullptr) {}
 
 bool Track::loadWav(const std::string& path) {
     std::vector<float> l, r;
     if(!wave::load(path, l, r)) return false;
     left.swap(l);
     right.swap(r);
+    fileName = path;
     playhead = 0;
     playing = false;
     return true;

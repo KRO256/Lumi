@@ -9,9 +9,12 @@ public:
     static const size_t kSampleRate = 44100;
 
     std::string name;
+    std::string fileName;           // 読み込んだサンプルのファイル名(表示用)
     std::vector<float> left, right; // モノラルでも左右両方に入れる
     float volume;                   // 0.0〜1.0
     float pan;                      // -1.0(左) 〜 1.0(右)
+    bool muted;                     // ミュート
+    bool soloed;                    // ソロ
     size_t playhead;                // 再生位置(samples)
     bool playing;
     IAudioPlugin* plugin;           // トラック挿入エフェクト(PluginManager所有、自分では消さない)
